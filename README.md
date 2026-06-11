@@ -112,7 +112,7 @@ todocamisetas/
 ### Clonar repositorio
 
 ```bash
-git clone <url-del-repositorio>
+git clone https://github.com/pablofsj/todocamisetas_examen.git
 cd todocamisetas
 ```
 
@@ -301,7 +301,17 @@ Los datos de prueba de la colección son distintos a los seeders para evitar col
 | Tallas    | S, M, L, XL                                   | XXL (id 5), XS (id 6)                               |
 ---
 
-### Capturas de Postman con estructura de endpoints y muestra de algunas peticiones GET con sus respuestas
+### Capturas de Postman con la estructura de endpoints y muestras de algunas peticiones GET con sus respuestas respectivas
 
 #### {{base_url}} = http://localhost:8000/api
+
+<img width="1362" height="681" alt="Captura de pantalla 2026-06-11 144355" src="https://github.com/user-attachments/assets/0d6130d9-9a98-49e4-8d13-fc653419e7c7" />
+<img width="1349" height="831" alt="Captura de pantalla 2026-06-11 144605" src="https://github.com/user-attachments/assets/b8b7c433-e99d-4bae-8431-f1f4dcc73c4f" />
+<img width="1359" height="786" alt="Captura de pantalla 2026-06-11 144506" src="https://github.com/user-attachments/assets/ff6e0fef-64c9-45e2-b0a1-7497c87a8c2f" />
+<img width="1364" height="809" alt="Captura de pantalla 2026-06-11 144433" src="https://github.com/user-attachments/assets/b62befdc-67c9-4b80-8c1a-c8c3ee955e57" />
+
+
+
+
+
 
