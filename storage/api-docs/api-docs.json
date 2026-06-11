@@ -1,0 +1,941 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "TodoCamisetas API",
+        "description": "API REST para gestión de camisetas",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000",
+            "description": "Servidor local Docker"
+        }
+    ],
+    "paths": {
+        "/api/camisetas": {
+            "get": {
+                "tags": [
+                    "Camisetas"
+                ],
+                "summary": "Listar todas las camisetas",
+                "operationId": "d5e9027b7ea9dd37ebe7ce5b97881177",
+                "responses": {
+                    "200": {
+                        "description": "Lista de camisetas con sus tallas",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Camiseta"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Camisetas"
+                ],
+                "summary": "Crear una nueva camiseta",
+                "operationId": "c9a38b0a0a0ec748f6c48887f08206ee",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "titulo",
+                                    "club",
+                                    "pais",
+                                    "tipo",
+                                    "color",
+                                    "precio",
+                                    "sku"
+                                ],
+                                "properties": {
+                                    "titulo": {
+                                        "type": "string",
+                                        "example": "Camiseta Local 2024/25 - PSG"
+                                    },
+                                    "club": {
+                                        "type": "string",
+                                        "example": "PSG"
+                                    },
+                                    "pais": {
+                                        "type": "string",
+                                        "example": "Francia"
+                                    },
+                                    "tipo": {
+                                        "type": "string",
+                                        "example": "Local"
+                                    },
+                                    "color": {
+                                        "type": "string",
+                                        "example": "Azul marino"
+                                    },
+                                    "precio": {
+                                        "type": "integer",
+                                        "example": 89990
+                                    },
+                                    "precio_oferta": {
+                                        "type": "integer",
+                                        "example": 79990,
+                                        "nullable": true
+                                    },
+                                    "detalles": {
+                                        "type": "string",
+                                        "example": "Versión fan temporada 2024/25",
+                                        "nullable": true
+                                    },
+                                    "sku": {
+                                        "type": "string",
+                                        "example": "PSG2425L"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Camiseta creada exitosamente"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            }
+        },
+        "/api/camisetas/{id}": {
+            "get": {
+                "tags": [
+                    "Camisetas"
+                ],
+                "summary": "Obtener una camiseta por ID",
+                "operationId": "1adc1182bb5738b156a92364eabc2844",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Camiseta encontrada"
+                    },
+                    "404": {
+                        "description": "Camiseta no encontrada"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Camisetas"
+                ],
+                "summary": "Actualizar una camiseta",
+                "operationId": "423e3360b1e6917c7ddd97815131398f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "titulo": {
+                                        "type": "string",
+                                        "example": "Camiseta Visitante 2024"
+                                    },
+                                    "club": {
+                                        "type": "string",
+                                        "example": "Barcelona"
+                                    },
+                                    "pais": {
+                                        "type": "string",
+                                        "example": "España"
+                                    },
+                                    "tipo": {
+                                        "type": "string",
+                                        "example": "Visitante"
+                                    },
+                                    "color": {
+                                        "type": "string",
+                                        "example": "Azul"
+                                    },
+                                    "precio": {
+                                        "type": "integer",
+                                        "example": 85000
+                                    },
+                                    "precio_oferta": {
+                                        "type": "integer",
+                                        "example": 70000,
+                                        "nullable": true
+                                    },
+                                    "detalles": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "sku": {
+                                        "type": "string",
+                                        "example": "BAR-2024-V"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Camiseta actualizada"
+                    },
+                    "404": {
+                        "description": "Camiseta no encontrada"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Camisetas"
+                ],
+                "summary": "Eliminar una camiseta",
+                "operationId": "f798d8ac4eaa052e0f3d9e90cace7718",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Camiseta eliminada correctamente"
+                    },
+                    "404": {
+                        "description": "Camiseta no encontrada"
+                    }
+                }
+            }
+        },
+        "/api/camisetas/{id}/precio-final": {
+            "get": {
+                "tags": [
+                    "Camisetas"
+                ],
+                "summary": "Obtener precio final para un cliente",
+                "operationId": "e2037244c0dd5b425486be7fd0313ef6",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "cliente_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Precio final calculado"
+                    },
+                    "404": {
+                        "description": "Camiseta o cliente no encontrado"
+                    }
+                }
+            }
+        },
+        "/api/camisetas/{id}/tallas": {
+            "post": {
+                "tags": [
+                    "Camisetas"
+                ],
+                "summary": "Asignar tallas a una camiseta",
+                "operationId": "9dd27dd7d5bcaff1e25d2536cf1932f1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "talla_ids"
+                                ],
+                                "properties": {
+                                    "talla_ids": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "example": [
+                                            1,
+                                            2,
+                                            3
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Tallas asociadas correctamente"
+                    },
+                    "404": {
+                        "description": "Camiseta no encontrada"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            }
+        },
+        "/api/clientes": {
+            "get": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Listar todos los clientes",
+                "operationId": "de55d50d1b708d9e5c63ee3f8fe8f54a",
+                "responses": {
+                    "200": {
+                        "description": "Lista de clientes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Cliente"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Crear un nuevo cliente",
+                "operationId": "4ac6cdfa8d6c188fa2cb4f3263d4318a",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nombre_comercial",
+                                    "rut_comercial",
+                                    "direccion",
+                                    "categoria",
+                                    "contacto_nombre",
+                                    "contacto_correo"
+                                ],
+                                "properties": {
+                                    "nombre_comercial": {
+                                        "type": "string",
+                                        "example": "casadelhincha"
+                                    },
+                                    "rut_comercial": {
+                                        "type": "string",
+                                        "example": "55.222.333-3"
+                                    },
+                                    "direccion": {
+                                        "type": "string",
+                                        "example": "Macul, Santiago"
+                                    },
+                                    "categoria": {
+                                        "type": "string",
+                                        "example": "Preferencial",
+                                        "enum": [
+                                            "Regular",
+                                            "Preferencial"
+                                        ]
+                                    },
+                                    "contacto_nombre": {
+                                        "type": "string",
+                                        "example": "Alberto Mora"
+                                    },
+                                    "contacto_correo": {
+                                        "type": "string",
+                                        "example": "compras@casadelhincha.cl"
+                                    },
+                                    "porcentaje_oferta": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 15
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Cliente creado exitosamente"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            }
+        },
+        "/api/clientes/{id}": {
+            "get": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Obtener un cliente por ID",
+                "operationId": "0d3826d79390929601421b5810b61231",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Cliente encontrado"
+                    },
+                    "404": {
+                        "description": "Cliente no encontrado"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Actualizar un cliente",
+                "operationId": "74956b09f3ea120b5dd531c73776ca11",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "nombre_comercial": {
+                                        "type": "string",
+                                        "example": "90minutos Actualizado"
+                                    },
+                                    "rut_comercial": {
+                                        "type": "string",
+                                        "example": "76.111.222-3"
+                                    },
+                                    "direccion": {
+                                        "type": "string",
+                                        "example": "Las Condes, Santiago"
+                                    },
+                                    "categoria": {
+                                        "type": "string",
+                                        "example": "Preferencial",
+                                        "enum": [
+                                            "Regular",
+                                            "Preferencial"
+                                        ]
+                                    },
+                                    "contacto_nombre": {
+                                        "type": "string",
+                                        "example": "Carlos Soto"
+                                    },
+                                    "contacto_correo": {
+                                        "type": "string",
+                                        "example": "compras@90minutos.cl"
+                                    },
+                                    "porcentaje_oferta": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 15
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Cliente actualizado"
+                    },
+                    "404": {
+                        "description": "Cliente no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Eliminar un cliente",
+                "operationId": "d15e304c609752c9f409ab81072fb52e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Cliente eliminado correctamente"
+                    },
+                    "404": {
+                        "description": "Cliente no encontrado"
+                    },
+                    "409": {
+                        "description": "No se puede eliminar un cliente con camisetas asociadas"
+                    }
+                }
+            }
+        },
+        "/api/clientes/{id}/camisetas": {
+            "get": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Listar camisetas asociadas a un cliente",
+                "operationId": "fb4ff67697b023e9f6efdae38a8cc2ca",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Cliente con camisetas asociadas"
+                    },
+                    "404": {
+                        "description": "Cliente no encontrado"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Asignar camisetas a un cliente",
+                "operationId": "02ec756394b949e04ea49915604f1506",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "camiseta_ids"
+                                ],
+                                "properties": {
+                                    "camiseta_ids": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "example": [
+                                            3
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Camisetas asociadas correctamente"
+                    },
+                    "404": {
+                        "description": "Cliente no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            }
+        },
+        "/api/tallas": {
+            "get": {
+                "tags": [
+                    "Tallas"
+                ],
+                "summary": "Listar todas las tallas",
+                "operationId": "2fc6784708cffdcf1982d8320f94f8e8",
+                "responses": {
+                    "200": {
+                        "description": "Lista de tallas",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Talla"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Tallas"
+                ],
+                "summary": "Crear una nueva talla",
+                "operationId": "2e756c6383b2fe39e7e3fa2e72f2465f",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nombre"
+                                ],
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "example": "XXL"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Talla creada exitosamente"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            }
+        },
+        "/api/tallas/{id}": {
+            "get": {
+                "tags": [
+                    "Tallas"
+                ],
+                "summary": "Obtener una talla por ID",
+                "operationId": "05b4ea823c0b92818f2f4018160a39c2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Talla encontrada"
+                    },
+                    "404": {
+                        "description": "Talla no encontrada"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Tallas"
+                ],
+                "summary": "Actualizar una talla",
+                "operationId": "a4a10794a4c3363f4cbb8322e3b0fda3",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "example": "Small"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Talla actualizada"
+                    },
+                    "404": {
+                        "description": "Talla no encontrada"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Tallas"
+                ],
+                "summary": "Eliminar una talla",
+                "operationId": "0a6fbc467adf9ed1d3e10aa97639db12",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Talla eliminada correctamente"
+                    },
+                    "404": {
+                        "description": "Talla no encontrada"
+                    },
+                    "409": {
+                        "description": "No se puede eliminar una talla asociada a camisetas"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Camiseta": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "titulo": {
+                        "type": "string",
+                        "example": "Camiseta Local 2024/25 - PSG"
+                    },
+                    "club": {
+                        "type": "string",
+                        "example": "PSG"
+                    },
+                    "pais": {
+                        "type": "string",
+                        "example": "Francia"
+                    },
+                    "tipo": {
+                        "type": "string",
+                        "example": "Local"
+                    },
+                    "color": {
+                        "type": "string",
+                        "example": "Azul marino"
+                    },
+                    "precio": {
+                        "type": "integer",
+                        "example": 89990
+                    },
+                    "precio_oferta": {
+                        "type": "integer",
+                        "example": 79990,
+                        "nullable": true
+                    },
+                    "detalles": {
+                        "type": "string",
+                        "example": "Versión fan temporada 2024/25",
+                        "nullable": true
+                    },
+                    "sku": {
+                        "type": "string",
+                        "example": "PSG2425L"
+                    }
+                },
+                "type": "object"
+            },
+            "Cliente": {
+                "required": [
+                    "nombre_comercial",
+                    "rut_comercial",
+                    "direccion",
+                    "categoria",
+                    "contacto_nombre",
+                    "contacto_correo"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "nombre_comercial": {
+                        "type": "string",
+                        "example": "casadelhincha"
+                    },
+                    "rut_comercial": {
+                        "type": "string",
+                        "example": "55.222.333-3"
+                    },
+                    "direccion": {
+                        "type": "string",
+                        "example": "Macul, Santiago"
+                    },
+                    "categoria": {
+                        "type": "string",
+                        "example": "Preferencial",
+                        "enum": [
+                            "Regular",
+                            "Preferencial"
+                        ]
+                    },
+                    "contacto_nombre": {
+                        "type": "string",
+                        "example": "Alberto Mora"
+                    },
+                    "contacto_correo": {
+                        "type": "string",
+                        "example": "compras@casadelhincha.cl"
+                    },
+                    "porcentaje_oferta": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 15
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "Talla": {
+                "required": [
+                    "nombre"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "nombre": {
+                        "type": "string",
+                        "example": "XXL"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Camisetas",
+            "description": "Camisetas"
+        },
+        {
+            "name": "Clientes",
+            "description": "Clientes"
+        },
+        {
+            "name": "Tallas",
+            "description": "Tallas"
+        }
+    ]
+}
